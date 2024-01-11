@@ -1,3 +1,7 @@
+ATTENZIONE: A MIA FUTURA MEMORIA!
+Al momento il markup language che sto implementando è semplice. Il programma, genera da 
+questo "sorgente" un file pdf, ma non esegue controlli sulla correttezza del sorgente stesso.
+
 Un po' di documentazione alla rinfusa, da sistemare poi.
 
 Lo scopo di questa gem è quello di fornire una serie di funzioni, che sulla base di prawn, 
@@ -21,4 +25,27 @@ essere:
 
 
 Se il documento xml, non contiene questi "delimitatori", il file xml viene di fatto ignorato.
+
+Se aggiungo un "comportamento" in fase di programmazione, cerco di far sì che quel comportamento
+sia simile all'html. Analogamente faccio per la sintassi. Comportamenti diversi e sintassi, 
+rafforzerebbero l'idea che questo markup language, non sia html, ma mi risulta più comodo agire nel
+modo precedentemente descritto.
+
+
+Alcune note relative ai tag
+
+<span style="color:#ff0000;">
+    al momento solo testo
+</span>
+
+    Al momento, il programma all'interno di questo tag, si aspetta solo testo e non altri nodi.
+    Nel tag, è possibile specificare l'attributo styles ed associare la normale stringa con 
+    formato "attributo:valore;attributo:valore;...". Al momento, solo l'attributo color viene
+    considerato, tutti gli altri ignorati. In html, il colore può essere specificato tramite un
+    nome (es. red, green, blue). Il programma invece accetta solo il formato esadecimale (es. 
+    #ff0000).
+
+    
+
+
 
