@@ -1,5 +1,5 @@
 require "nokogiri"
-require "prawn"
+require "prawn-svg"
 require "pdf_writing_tools"
 require "prawn/measurement_extensions"
 require "date"
@@ -10,79 +10,125 @@ require "date"
 @colore[:azzurro] = "a0bae0"
 @colore[:blu] = "3a52a5"
 @colore[:rosso] = "ff0000"
-@colore[:verde] = "00c24c"
+@colore[:verde] = "00b43b"
 @colore[:verde_scuro] = "009038"
 @colore[:viola] = "9c0072"
 @colore[:grigio] = "999999"
 
 
+@colore[:scialpinismo] = "1A3D7B" # 100 85 25 0
+@colore[:scialpinismo_ciaspolata] = "F09100" # 2 50 100 0
+
+@colore[:scuola_scialpinismo] = "1A3D7B"
+
+@colore[:scuola_alpinismo] = @colore[:verde_scuro]
+
+@colore[:ciaspole] = "fb9c00"
+@colore[:alpinismo] = @colore[:verde_scuro]
+@colore[:formazione] = @colore[:scialpinismo_ciaspolata]
+
+@colore[:escursionismo] = "3FA133" #  75 8 100 0
+@colore[:escursionismo_sport] = "3FA133"
+
+
+@colore[:date_da_ricordare] = "d01c2c"
+@colore[:giornata_ecologica] = "039FD8" # 79 17 3 0
+@colore[:ciclo_escursionismo] = "336A2A" # 80 35 100 25
+
+@colore[:feriali] = "754B5C" # 30 60 25 50
+@colore[:festivi] = "BC7995" # 30 60 25 0
+
+#60 ciano
+#25 magenta
+#24 giallo
+#5 nero
+
+#85
+#65
+#25
+#5
+
+#info@tipografiabrenese.com
+
+
+
 
 @sociale = {}
-@sociale["2024-01-14"] = {nome: "GIORNATA ARTVA E AUTOSOCCORSO", colore: @colore[:arancio], size: 7, font_color: "000000"}
-@sociale["2024-01-25"] = {nome: "MONTE ALTISSIMO IN NOTTURNA", colore: @colore[:azzurro], size: 7, font_color: "ffffff"}
 
-@sociale["2024-01-27"] = {nome: "SCI ALPINISMO: CIMA SAXNER", colore: @colore[:blu], size: 7, font_color: "ffffff"}
-@sociale["2024-01-28"] = {nome: "SCI ALPINISMO: MONTE MURO", colore: @colore[:blu], size: 7, font_color: "ffffff"}
-
-@sociale["2024-02-04"] = {nome: "CIMA ROMA", colore: @colore[:azzurro], size: 7, font_color: "ffffff"}
-@sociale["2024-02-24"] = {nome: "BAZENA IN NOTTURNA", colore: @colore[:azzurro], size: 7, font_color: "ffffff"}
-
-@sociale["2024-03-10"] = {nome: "CIASPOLE: PIANACCIO DA GRANO", colore: @colore[:azzurro], size: 7, font_color: "ffffff"}
-@sociale["2024-03-15"] = {nome: "ASSEMBLEA ANNUALE", colore: @colore[:rosso], size: 7, font_color: "ffffff"}
-
-@sociale["2024-04-13"] = {nome: "SCI ALPINISMO: PIZ BUIN", colore: @colore[:azzurro], size: 7, font_color: "ffffff"}
-@sociale["2024-04-14"] = {nome: "SCI ALPINISMO: PIZ BUIN", colore: @colore[:azzurro], size: 7, font_color: "ffffff"}
- 
-@sociale["2024-05-12"] = {nome: "FERRATA GAMMA_1, PIZZO D'ERNA", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-@sociale["2024-05-26"] = {nome: "RIFUGIO OLMO E MARMITTE DEI GIGANTI", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-@sociale["2024-06-09"] = {nome: "FERRATA BURRONE GIOVANNELLI", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-
-@sociale["2024-06-22"] = {nome: "MANUTENZIONE SENTIERI: SENTIERO IRENE GATTI", colore: @colore[:rosso], size: 6, font_color: "ffffff"}
-
-@sociale["2024-06-23"] = {nome: "GITA IN COLLABORAZIONE CON I CAI DI VALLE CAMONICA - SEBINO", colore: @colore[:verde], size: 6, font_color: "ffffff"}
-@sociale["2024-06-30"] = {nome: "LAGO DELLA SORBA E PASSO PORTA DI STABIO", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-
-@sociale["2024-07-06"] = {nome: "DOLOMITI: SASSOLUNGO", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-@sociale["2024-07-07"] = {nome: "DOLOMITI: VAL DI FASSA", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-
-@sociale["2024-07-13"] = {nome: "MANUTENZIONE SENTIERI: BRUFFIONE", colore: @colore[:rosso], size: 7, font_color: "ffffff"}
-
-@sociale["2024-07-21"] = {nome: "LAGO DI GANA IN VAL SALARNO", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-
-@sociale["2024-07-27"] = {nome: "SOCIALE SCUOLA ALPINISMO CIMA BRENTA", colore: @colore[:verde_scuro], size: 7, font_color: "ffffff"}
-@sociale["2024-07-28"] = {nome: "SOCIALE SCUOLA ALPINISMO CIMA BRENTA", colore: @colore[:verde_scuro], size: 7, font_color: "ffffff"}
-
-@sociale["2024-08-04"] = {nome: "FERRATA: SENTIERO BENINI", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-
-#@sociale["2024-08-08"] = {nome: "AUGURI IRENEEEEEEE!!!", colore: "ffffff", size: 7, font_color: "ffffff"}
+# GENNAIO
+@sociale["2026-01-11"] = {nome: "GIORNATA ARTVA IN BAZENA (Formazione)", colore: @colore[:formazione], size: 7, font_color: "000000"}
+@sociale["2026-01-18"] = {nome: "MONTE FORCELLINA (Sci Alpinismo)", colore: @colore[:scialpinismo], size: 7, font_color: "ffffff"}
+@sociale["2026-01-29"] = {nome: "MONTE ALTISSIMO IN NOTTURNA (Sci / Ciaspole)", colore: @colore[:scialpinismo_ciaspolata], size: 7, font_color: "000000"}
 
 
 
-@sociale["2024-08-24"] = {nome: "PRESANELLA DA VAL NAMBRONE", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-@sociale["2024-08-25"] = {nome: "PRESANELLA DA VAL NAMBRONE", colore: @colore[:verde], size: 7, font_color: "ffffff"}
+# FEBBRAIO
+@sociale["2026-02-07"] = {nome: "SOCIALE Scuola Sci Alpinismo in VAL GIOVO", colore: @colore[:scuola_scialpinismo], size: 7, font_color: "ffffff"}
+@sociale["2026-02-08"] = {nome: "SOCIALE Scuola Sci Alpinismo in VAL GIOVO", colore: @colore[:scuola_scialpinismo], size: 7, font_color: "ffffff"}
+@sociale["2026-02-21"] = {nome: "BAZENA IN NOTTURNA (Sci / Ciaspole)", colore: @colore[:scialpinismo_ciaspolata], size: 8, font_color: "000000"}
 
 
-@sociale["2024-09-06"] = {nome: "SENTIERO ROMA", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-@sociale["2024-09-07"] = {nome: "SENTIERO ROMA", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-@sociale["2024-09-08"] = {nome: "SENTIERO ROMA", colore: @colore[:verde], size: 7, font_color: "ffffff"}
+# MARZO
+@sociale["2026-03-08"] = {nome: "CIMA GREM (Sci / Ciaspole)", colore: @colore[:scialpinismo_ciaspolata], size: 8, font_color: "ffffff"}
+@sociale["2026-03-20"] = {nome: "ASSEMBLEA ANNUALE", colore: @colore[:date_da_ricordare], size: 8, font_color: "ffffff"}
+@sociale["2026-03-22"] = {nome: "PALON DE LA MARE (Sci Alpinismo)", colore: @colore[:scialpinismo], size: 7, font_color: "ffffff"}
 
-@sociale["2024-09-15"] = {nome: "CIMON DE’ LA BAGOZZA", colore: @colore[:verde], size: 7, font_color: "ffffff"}
+# APRILE
+@sociale["2026-04-11"] = {nome: "SOCIALE Scuola Sci Alpinismo - BREITHORN OCCIDENTALE", colore: @colore[:scuola_scialpinismo], size: 6, font_color: "ffffff"}
 
-@sociale["2024-09-22"] = {nome: "CIMA NERA E LAGHI DEL CARESER", colore: @colore[:verde], size: 7, font_color: "ffffff"}
+@sociale["2026-04-12"] = [{nome: "PUNTA ALMANA", colore: @colore[:escursionismo], size: 6, font_color: "ffffff", half_up: true}]
+@sociale["2026-04-12"] << {nome: "BREITHORN OCCIDENTALE", colore: @colore[:scuola_scialpinismo], size: 6, font_color: "ffffff", half_down: true}
 
-@sociale["2024-10-06"] = {nome: "SENTIERO DELLE GENZIANE", colore: @colore[:verde], size: 7, font_color: "ffffff"}
-
-@sociale["2024-10-13"] = {nome: "S. MESSA IN BAZENA", colore: @colore[:rosso], size: 7, font_color: "ffffff"}
-
-
-@sociale["2024-10-20"] = {nome: "MTB: PERIPLO DEL MONTE PAGANO", colore: @colore[:viola], size: 7, font_color: "ffffff"}
-@sociale["2024-10-27"] = {nome: "GIORNATA ECOLOGICA", colore: "dada19", size: 7, font_color: "555555"}
+#@sociale["2026-04-12"] = [{nome: "SOCIALE Scuola Sci Alpinismo - BREITHORN OCCIDENTALE", colore: @colore[:scuola_scialpinismo], size: 7, font_color: "ffffff", half_up: true}]
+#@sociale["2025-04-13"] << {nome: "MALGA TAMBIONE", colore: @colore[:verde], size: 7, font_color: "ffffff", half_down: true}
 
 
+# MAGGIO
+@sociale["2026-05-10"] = {nome: "CIMA SPARAVERA (Escursionismo)", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+@sociale["2026-05-24"] = {nome: "MONTE SASNA (Escursionismo)", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+
+# GIUGNO
+@sociale["2026-06-13"] = {nome: "MANUTENZIONE SENTIERI", colore: @colore[:date_da_ricordare], size: 8, font_color: "ffffff"}
+@sociale["2026-06-14"] = {nome: "MANUTENZIONE SENTIERI", colore: @colore[:date_da_ricordare], size: 8, font_color: "ffffff"}
+@sociale["2026-06-21"] = {nome: "GITA IN COLLABORAZIONE CON I CAI DI VALLE CAMONICA - SEBINO", colore: @colore[:escursionismo], size: 6, font_color: "ffffff"}
+@sociale["2026-06-27"] = {nome: "RIFUGIO SELLERIES E FORTE DI FENESTRELLE", colore: @colore[:escursionismo], size: 7, font_color: "ffffff"}
+@sociale["2026-06-28"] = {nome: "RIFUGIO SELLERIES E FORTE DI FENESTRELLE", colore: @colore[:escursionismo], size: 7, font_color: "ffffff"}
+
+# LUGLIO
+@sociale["2026-07-04"] = {nome: "SOCIALE Scuola di Alpinismo: Adamello", colore: @colore[:scuola_alpinismo], size: 7, font_color: "ffffff"}
+@sociale["2026-07-05"] = {nome: "SOCIALE Scuola di Alpinismo: Adamello", colore: @colore[:scuola_alpinismo], size: 7, font_color: "ffffff"}
+@sociale["2026-07-12"] = {nome: "LAGO DEL MAT (Escursionismo)", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+@sociale["2026-07-19"] = {nome: "CIME AVERT-BENFIT-TIMOGNO (Escursionismo)", colore: @colore[:escursionismo], size: 7, font_color: "ffffff"}
 
 
-@current_month = 10
-@current_year = 2024
+#@sociale["2024-08-08"] = {nome: "AUGURI IRENEEEEEEE!!!", colore: "ffffff", size: 7, font_color: "ffffff"} #####
+
+# AGOSTO
+@sociale["2026-08-02"] = {nome: "CIMA ROVAIA (Escursionismo)", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+@sociale["2026-08-12"] = {nome: "NOTTE DELLO SPORTIVO A BRENO - Palestra di Arrampicata", colore: @colore[:scialpinismo_ciaspolata], size: 6, font_color: "ffffff"}
+@sociale["2026-08-23"] = {nome: "PUNTA ERCAVALLO (Escursionismo)", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+@sociale["2026-08-30"] = {nome: "RIFUGIO BOZZI - PASSO DEL TONALE (MTB)", colore: @colore[:ciclo_escursionismo], size: 8, font_color: "ffffff"}
+
+# SETTEMBRE
+@sociale["2026-09-06"] = {nome: "MONTE MONOCCOLA (Escursionismo)", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+@sociale["2026-09-12"] = {nome: "MANUTENZIONE SENTIERI", colore: @colore[:date_da_ricordare], size: 8, font_color: "ffffff"}
+@sociale["2026-09-20"] = {nome: "CIMA MOREN DALLA VIA DELLA CORDINA", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+@sociale["2026-09-27"] = {nome: "MONTE BRUFFIONE (Escursionismo)", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+
+# OTTOBRE
+@sociale["2026-10-04"] = {nome: "PASSO DEL TREMALZO (MTB)", colore: @colore[:ciclo_escursionismo], size: 8, font_color: "ffffff"}
+@sociale["2026-10-11"] = {nome: "SANTA MESSA IN BAZENA", colore: @colore[:date_da_ricordare], size: 9, font_color: "ffffff"}
+@sociale["2026-10-18"] = {nome: "VAL DI MELLO E ALPE PIODA (Escursionismo)", colore: @colore[:escursionismo], size: 8, font_color: "ffffff"}
+@sociale["2026-10-25"] = {nome: "MONTE BRONZONE TOUR (MTB)", colore: @colore[:ciclo_escursionismo], size: 8, font_color: "ffffff"}
+
+# NOVEMBRE
+@sociale["2026-11-08"] = {nome: "GIORNATA ECOLOGICA", colore: @colore[:giornata_ecologica], size: 9, font_color: "000000"}
+
+
+
+
+@current_month = 11
+@current_year = 2026
 
 @week_days = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"]
 @month_names = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre" ]
@@ -116,9 +162,20 @@ require "date"
 @little_cell_day_width = @cell_day_width / 7.0 * 1.5
 
 
-@week_days_color = "dfdfdf"
-@holidays_color = "f5e0e3"
 
+
+@week_days_color = @colore[:feriali]
+@holidays_color = @colore[:festivi]
+
+# Colori della scritta centrale mese anno (es. marzo 2025)
+@month_color = "000000"
+@year_color = @holidays_color
+
+@sunday_font_color = "000000"
+@other_day_font_color = "ffffff"
+@sunday_name_font_color = @colore[:feriali]
+
+# Altezza del font utilizzato per scrivere il numero del giorno nella cella del calendario
 @cell_day_font_size = 15
 
 
@@ -161,7 +218,7 @@ end
 
 def write_week_days_names(pdf, x, y, font_size=10)
     (1..7).each do |i|
-        font_color = (i%7 == 0) ? "ff0000" : "000000"
+        font_color = (i%7 == 0) ? @sunday_name_font_color : "000000"
         
         day_name = @week_days[i%7]
 
@@ -193,12 +250,14 @@ def write_little_day_cell(pdf, x, y, dday)
     cell_little_day_width = 18
     cell_little_day_height = 12   
 
-
-
     font_color = "000000"
     
     if dday.wday == 0
-        font_color = "ff0000"
+        if @sunday_font_color == "ffffff"
+            font_color = @year_color
+        else
+            font_color = @sunday_font_color
+        end
     end
     
     font_size = 6
@@ -260,7 +319,7 @@ def write_day_cell(pdf, x, y, dday, current_month)
     end
 
     day_color = (dday.wday == 0) ? @holidays_color : @week_days_color
-    font_color = (dday.wday == 0) ? "ff0000" : "000000"
+    font_color = (dday.wday == 0) ? @sunday_font_color : @other_day_font_color
    
     if dday.month != current_month
         day_color = "ffffff"
@@ -268,37 +327,132 @@ def write_day_cell(pdf, x, y, dday, current_month)
     end
 
 
-    if @sociale.has_key?(dday.to_s) == true
-        day_color = @sociale[dday.to_s][:colore]
-        font_color = "ffffff"   
-        sociale_font_size = @sociale[dday.to_s][:size]  
-        sociale_font_color =  @sociale[dday.to_s][:font_color]  
-    end
 
-    PdfWritingTools::draw_cell_fixed_height(
-        pdf, 
-        false,
-        x, 
-        y, 
-        @cell_day_width, 
-        @cell_day_height, 
-        [{text: number_day_to_write}, {text: "\n#{(@sociale.has_key?(dday.to_s) ? @sociale[dday.to_s][:nome] : "")}", size: sociale_font_size, color: sociale_font_color}], # + (@sociale.has_key?(dday.to_s) ? @sociale[dday.to_s][:nome] : ""),
-    opts={
-        border_color: "ffffff", 
-        pdf_height: @calendar_height, 
-        pdf_width: @calendar_width,
-        top_padding: @cell_day_top_padding,
-        background_color: day_color,
-        font_color: font_color,
-        font_size: @cell_day_font_size,
-        style: :bold
-    }, auto_y=false)
 
-    if false 
-    if dday.to_s == "2024-08-08"
-        cuore = "/home/gianmario/Desktop/Git/pdf_writing_tools/cuore.png" 
-        pdf.image cuore, :at => [x-(2.5).cm, y-(1.3).cm], :width => 1.cm  
+
+    # Scrive il giorno con la sociale
+    if @sociale.has_key?(dday.to_s)
+        # Se in quel giorno ci sono due eventi...
+        if @sociale[dday.to_s].kind_of?(Array)
+            sociale_up = @sociale[dday.to_s][0] 
+            sociale_down = @sociale[dday.to_s][1] 
+
+            day_color = sociale_up[:colore]
+            font_color = "ffffff"   
+            sociale_font_size = sociale_up[:size]  
+            sociale_font_color =  sociale_up[:font_color]  
+
+            PdfWritingTools::draw_cell_fixed_height(
+                pdf, 
+                false,
+                x, 
+                y, 
+                @cell_day_width, 
+                @cell_day_height/2+3, 
+                [{text: number_day_to_write, color: sociale_font_color}, {text: "\n#{(sociale_up[:nome])}", size: sociale_font_size, color: sociale_font_color}], # + (@sociale.has_key?(dday.to_s) ? @sociale[dday.to_s][:nome] : ""),
+            opts={
+                border_color: "ffffff",
+                pdf_height: @calendar_height, 
+                pdf_width: @calendar_width,
+                top_padding: @cell_day_top_padding,
+                background_color: day_color,
+                font_color: font_color,
+                font_size: @cell_day_font_size,
+                style: :bold
+            }, auto_y=false)
+
+            day_color = sociale_down[:colore]
+            font_color = "ffffff"   
+            sociale_font_size = sociale_down[:size]  
+            sociale_font_color =  sociale_down[:font_color]  
+
+            PdfWritingTools::draw_cell_fixed_height(
+                pdf, 
+                false,
+                x, 
+                y + (@cell_day_height/2)+4,
+                @cell_day_width, 
+                @cell_day_height/2-4, 
+                [{text: "#{(sociale_down[:nome])}", size: sociale_font_size, color: sociale_font_color}], # + (@sociale.has_key?(dday.to_s) ? @sociale[dday.to_s][:nome] : ""),
+            opts={ 
+                border_color: "ffffff", 
+                pdf_height: @calendar_height, 
+                pdf_width: @calendar_width,
+                top_padding: @cell_day_top_padding+4,
+                background_color: day_color,
+                font_color: font_color,
+                font_size: @cell_day_font_size,
+                style: :bold,
+
+            }, auto_y=false)
+        
+        
+        else
+            # Solo un evento in quel giorno
+
+            day_color = @sociale[dday.to_s][:colore]
+            font_color = "ffffff"   
+            sociale_font_size = @sociale[dday.to_s][:size]  
+            sociale_font_color =  @sociale[dday.to_s][:font_color]  
+
+            PdfWritingTools::draw_cell_fixed_height(
+                pdf, 
+                false,
+                x, 
+                y, 
+                @cell_day_width, 
+                @cell_day_height, 
+                [{text: number_day_to_write, color: sociale_font_color}, {text: "\n#{(@sociale.has_key?(dday.to_s) ? @sociale[dday.to_s][:nome] : "")}", size: sociale_font_size, color: sociale_font_color}], # + (@sociale.has_key?(dday.to_s) ? @sociale[dday.to_s][:nome] : ""),
+            opts={
+                border_color: "ffffff", 
+                pdf_height: @calendar_height, 
+                pdf_width: @calendar_width,
+                top_padding: @cell_day_top_padding,
+                background_color: day_color,
+                font_color: font_color,
+                font_size: @cell_day_font_size,
+                style: :bold
+            }, auto_y=false)
+        end
+    else
+        PdfWritingTools::draw_cell_fixed_height(
+            pdf, 
+            false,
+            x, 
+            y, 
+            @cell_day_width, 
+            @cell_day_height, 
+            [{text: number_day_to_write}, {text: "\n#{("")}", size: sociale_font_size, color: sociale_font_color}], # + (@sociale.has_key?(dday.to_s) ? @sociale[dday.to_s][:nome] : ""),
+        opts={
+            border_color: "ffffff", 
+            pdf_height: @calendar_height, 
+            pdf_width: @calendar_width,
+            top_padding: @cell_day_top_padding,
+            background_color: day_color,
+            font_color: font_color,
+            font_size: @cell_day_font_size,
+            style: :bold
+        }, auto_y=false)
     end
+    
+
+
+    icona_ciclista = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/svg/ciclista.svg" 
+    icona_sci = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/svg/sci_alpinista.svg" 
+    icona_ciaspole = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/svg/ciaspolatore.svg" 
+
+
+
+    #pdf.image icona_ciclista, :at => [x-(2.5).cm, y-(1.3).cm], :height => (5.295).mm 
+        
+    pdf.canvas do 
+        pdf.bounding_box([x, ((29.7/2).cm - y) + @cell_day_height], :width => @cell_day_width, :height => @cell_day_height) do
+            #pdf.image icona_sci, at: [2.cm, -1.mm], fit: [(5.295).mm,  (5.295).mm]
+           # pdf.svg IO.read(icona_sci), at: [15.mm, -1.mm], height: (5.295).mm
+           # pdf.svg IO.read(icona_ciaspole), at: [2.cm, -1.mm], height: (5.295).mm
+
+        
+        end          
     end
 
 end
@@ -306,7 +460,7 @@ end
 # Scrive il mese e l'anno sopra un calendarietto
 def write_little_month_and_year(pdf, x, y, month, year)
     month_color = "000000"
-    year_color = "ff0000"
+    year_color = @year_color
 
     PdfWritingTools::draw_cell_fixed_height(
         pdf, 
@@ -315,7 +469,7 @@ def write_little_month_and_year(pdf, x, y, month, year)
         y, 
         8.cm, 
         7.mm, 
-        [{text: @month_names[month] + " "}, {text: year.to_s, size: 10, color: "ff0000", styles: [:bold]}], 
+        [{text: @month_names[month] + " "}, {text: year.to_s, size: 10, color: year_color, styles: [:bold]}], 
     opts={        
         border_color: "ffffff",
         pdf_height: @calendar_height, 
@@ -326,8 +480,8 @@ end
 
 # Scrive il mese e l'anno nella pagina del mese di calendario
 def write_month_and_year(pdf, y, month, year)
-    month_color = "000000"
-    year_color = "ff0000"
+    month_color = @month_color
+    year_color = @year_color
 
     PdfWritingTools::draw_cell_auto_height(
         pdf, 
@@ -411,21 +565,24 @@ Prawn::Document.generate("calendario.pdf", :page_size => [21.cm, (14.85).cm]) do
 		# verranno succesivamente disegnate, si riferiranno al bounding box in cui sono
 		# contenute
 
-        copertina = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/00-copertina.png" 
-        pdf.image copertina, :at => [0, (29.7/2.0).cm], :width => 21.cm, height: (14.85).cm 
+        # Copertina del primo anno del calendarietto. La copertina la facciamo fare alla tipografia
+        if false 
+            copertina = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/00-copertina.png" 
+            pdf.image copertina, :at => [0, (29.7/2.0).cm], :width => 21.cm, height: (14.85).cm 
+            
+            firma = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/firma_martina_bazzoni-2.png" 
+            pdf.image firma, :at => [15.cm, (2).cm], :width => 5.cm
         
-        firma = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/firma_martina_bazzoni-2.png" 
-        pdf.image firma, :at => [15.cm, (2).cm], :width => 5.cm
-     
-        logo_nazionale = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/logo_cai_nazionale.png" 
-        pdf.image logo_nazionale, :at => [(140).mm, (140).mm], :width => (50).mm
+            logo_nazionale = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/logo_cai_nazionale.png" 
+            pdf.image logo_nazionale, :at => [(140).mm, (140).mm], :width => (50).mm
 
-        logo_cai_breno = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/logo_cai_breno.png" 
-        pdf.image logo_cai_breno, :at => [5.mm, (37).mm], :width => 5.cm
+            logo_cai_breno = "/home/gianmario/Desktop/Git/pdf_writing_tools/my_test/img_cal/logo_cai_breno.png" 
+            pdf.image logo_cai_breno, :at => [5.mm, (37).mm], :width => 5.cm
+        end
 
         (1..12).each do |m|
             @current_month = m
-            pdf.start_new_page
+            #pdf.start_new_page
 
             pdf.bounding_box([@bb_x, @bb_y], :width => @bb_width, :height => @bb_height) do
                 pdf.font_families.update("DM-Sans" => {
@@ -470,16 +627,19 @@ Prawn::Document.generate("calendario.pdf", :page_size => [21.cm, (14.85).cm]) do
             
 
             if @current_month - 1 > 0
-            draw_little_month(pdf, 2024, @current_month-1, @border_left, 10.mm + 5.mm)
+            draw_little_month(pdf, @current_year, @current_month-1, @border_left, 10.mm + 5.mm)
             write_little_month_and_year(pdf, @border_left, 10.mm, @current_month-2, @current_year)
 
             end
             
             if @current_month + 1 < 13
-            draw_little_month(pdf, 2024, @current_month+1, @border_left + 5*@cell_day_width + @cell_day_width/2.0 + 5*@cell_day_padding, 10.mm + 5.mm)
+            draw_little_month(pdf, @current_year, @current_month+1, @border_left + 5*@cell_day_width + @cell_day_width/2.0 + 5*@cell_day_padding, 10.mm + 5.mm)
             write_little_month_and_year(pdf, @border_left + 5*@cell_day_width + @cell_day_width/2.0 + 5*@cell_day_padding, 10.mm, @current_month+1-1, @current_year)
 
             end
+
+            pdf.start_new_page
+
         end
 	end
 end
@@ -487,3 +647,23 @@ end
 
 
 
+def rgb_to_hex(r, g, b)
+  # Assicurati che i valori siano nell'intervallo 0-255
+  r = [[0, r].max, 255].min
+  g = [[0, g].max, 255].min
+  b = [[0, b].max, 255].min
+  
+  # Converte ciascun componente in una stringa esadecimale a due cifre.
+  # "%02X" è un formato di stringa:
+  # - %: Inizia l'espressione di formato.
+  # - 0: Riempie con zeri se necessario.
+  # - 2: Assicura una larghezza minima di 2 caratteri.
+  # - X: Converte in esadecimale (maiuscolo).
+  
+  r_hex = "%02X" % r
+  g_hex = "%02X" % g
+  b_hex = "%02X" % b
+  
+  # Concatena i componenti e aggiunge il prefisso '#'
+  "##{r_hex}#{g_hex}#{b_hex}"
+end

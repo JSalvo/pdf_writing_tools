@@ -1,0 +1,24 @@
+/myflattenpage {
+    /pagelevel save def
+    /newpath {} def
+    /setgray {} def
+    /setrgbcolor {} def
+    /setcmykcolor {} def
+    /setdash {} def
+    /setlinewidth {} def
+    /setlinejoin {} def
+    /setlinecap {} def
+    /setmiterlimit {} def
+    /moveto {} def
+    /lineto {} def
+    /curveto {} def
+    /closepath {} def
+    /stroke {} def
+    /fill {} def
+    /clip {} def
+    showpage
+    pagelevel restore
+} bind def
+
+/showpage { myflattenpage } bind def
+

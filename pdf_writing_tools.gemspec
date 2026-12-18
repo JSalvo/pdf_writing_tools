@@ -6,7 +6,7 @@ require "pdf_writing_tools/version"
 # Describe your gem and declare its dependencies:
 Gem::Specification.new do |s|
   s.name        = "pdf_writing_tools"
-  s.version     = "0.0.21"#PdfWritingTools::VERSION
+  s.version     = "0.0.22"#PdfWritingTools::VERSION
   s.authors     = ["JSalvo1978"]
   s.email       = ["gianmario.salvetti@gmail.com"]
   s.summary     = "Plugin for pdf writing"

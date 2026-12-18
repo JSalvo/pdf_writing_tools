@@ -1,2 +1,2 @@
 gem build
-gem install pdf_writing_tools-0.0.21.gem
+gem install pdf_writing_tools-0.0.22.gem

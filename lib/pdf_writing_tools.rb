@@ -197,7 +197,7 @@ module PdfWritingTools
 
         if no_background
         else
-          pdf.fill_and_stroke_rectangle([x, y_pos2], (w + left_padding + right_padding), (h+top_padding+bottom_padding))
+          pdf.fill_and_stroke_rectangle([x, y_pos2], w, h+top_padding+bottom_padding)
         end
         # ... e infine, sopra lo sfondo disegno il testo
         pdf.fill_color(font_color) # colore del testo
@@ -250,8 +250,8 @@ module PdfWritingTools
       cell_opts[:right_padding] = padding[:right_padding]
       cell_opts[:top_padding] = padding[:top_padding]
       cell_opts[:bottom_padding] = padding[:bottom_padding]
-      cell_opts[:pdf_width] = 21.cm
-      cell_opts[:pdf_height] = 297.mm
+      cell_opts[:pdf_width] = pdf_width
+      cell_opts[:pdf_height] = pdf_height
 
 			draw_cell_fixed_height( pdf, false, x+offset, y, width, height, texts[i], cell_opts, auto_y)
 
@@ -317,8 +317,12 @@ module PdfWritingTools
         cell_opts[:right_padding] = padding[:right_padding]
         cell_opts[:top_padding] = padding[:top_padding]
         cell_opts[:bottom_padding] = padding[:bottom_padding]
-        cell_opts[:pdf_height] = 297.mm
-        cell_opts[:pdf_weigth] = 21.cm
+        cell_opts[:pdf_height] = pdf_height
+        cell_opts[:pdf_width] = pdf_width
+        cell_opts[:pdf_margin_top] = pdf_margin_top
+        cell_opts[:pdf_margin_bottom] = pdf_margin_bottom
+        cell_opts[:pdf_margin_left] = pdf_margin_left
+        cell_opts[:pdf_margin_right] = pdf_margin_right
 
 				r = draw_cell_auto_height(pdf, true, x+offset, y, width, texts[i], cell_opts, auto_y)
 
@@ -378,9 +382,13 @@ module PdfWritingTools
         cell_opts[:right_padding] = padding[:right_padding]
         cell_opts[:top_padding] = padding[:top_padding]
         cell_opts[:bottom_padding] = padding[:bottom_padding]
-        cell_opts[:pdf_height] = 297.mm
-        cell_opts[:pdf_weigth] = 21.cm
-
+        cell_opts[:pdf_height] = pdf_height
+        cell_opts[:pdf_width] = pdf_width
+        cell_opts[:pdf_margin_top] = pdf_margin_top
+        cell_opts[:pdf_margin_bottom] = pdf_margin_bottom
+        cell_opts[:pdf_margin_left] = pdf_margin_left
+        cell_opts[:pdf_margin_right] = pdf_margin_right
+        
 				# ...disegno le celle vere e proprie ad altezza fissa, con l'altezza
 				# ricavata dal passo precedente.
 				r = draw_cell_fixed_height(pdf, draw_simulation, x+offset, y, width, max_cell_height, texts[i], cell_opts, auto_y)
